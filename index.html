@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fa">
+  <meta name="description" content="Web tasarımı dersinde hazırladığım projeler ve çalışmalarım.">
+  <title>Projelerim | Web Tasarımı</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f7fa;
+      --ink: #202735;
+      --muted: #737d8d;
+      --green: #536b8e;
+      --green-dark: #435a7a;
+      --line: #e4e8ee;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 84% 3%, rgba(219, 227, 238, .38), transparent 27rem),
+        var(--paper);
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .page {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 27px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: -.02em;
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border-radius: 11px;
+      background: #e7edf5;
+      color: var(--green-dark);
+      font-size: 17px;
+    }
+
+    .top-note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: end;
+      padding: 76px 0 49px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 9px;
+      align-items: center;
+      margin-bottom: 17px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: 750;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      width: 22px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+    }
+
+    h1 {
+      max-width: 680px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(42px, 7vw, 76px);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: .99;
+    }
+
+    h1 span {
+      color: var(--green);
+      font-style: italic;
+    }
+
+    .hero-copy {
+      max-width: 470px;
+      margin: 21px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    .project-count {
+      display: flex;
+      min-width: 128px;
+      flex-direction: column;
+      align-items: flex-end;
+      padding-bottom: 6px;
+    }
+
+    .project-count strong {
+      color: var(--green);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 54px;
+      font-weight: 500;
+      letter-spacing: -.06em;
+      line-height: 1;
+    }
+
+    .project-count span {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .work-header {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .work-header h2 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: .02em;
+    }
+
+    .search {
+      width: min(100%, 260px);
+      padding: 11px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      outline: none;
+      background: rgba(255, 255, 255, .88);
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .search:focus {
+      border-color: #9aaac0;
+      box-shadow: 0 0 0 3px rgba(83, 107, 142, .09);
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-bottom: 64px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      min-height: 188px;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: rgba(255, 255, 255, .82);
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .card[hidden] {
+      display: none;
+    }
+
+    .card:hover,
+    .card:focus-visible {
+      transform: translateY(-4px);
+      border-color: #d3dae4;
+      box-shadow: 0 10px 24px rgba(33, 47, 67, .06);
+    }
+
+    .card:focus-visible,
+    .brand:focus-visible {
+      outline: 3px solid rgba(83, 107, 142, .28);
+      outline-offset: 3px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .number {
+      color: #939dac;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13px;
+    }
+
+    .category {
+      padding: 6px 9px;
+      border-radius: 20px;
+      background: #edf1f6;
+      color: var(--green-dark);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    .card h3 {
+      margin: 24px 0 7px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -.025em;
+    }
+
+    .card p {
+      max-width: 290px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .visit {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 16px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .visit span {
+      transition: transform .2s;
+    }
+
+    .card:hover .visit span {
+      transform: translate(3px, -3px);
+    }
+
+    .empty-state {
+      display: none;
+      grid-column: 1 / -1;
+      padding: 32px;
+      border: 1px dashed #d4dbe5;
+      border-radius: 14px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    footer {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 19px 0 27px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    footer span:last-child {
+      color: var(--green);
+      font-weight: 650;
+    }
+
+    @media (max-width: 760px) {
+      .projects {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero {
+        padding-top: 58px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        width: min(100% - 32px, 420px);
+      }
+
+      .topbar {
+        padding: 19px 0;
+      }
+
+      .top-note {
+        max-width: 120px;
+        text-align: right;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 48px 0 34px;
+      }
+
+      .project-count {
+        flex-direction: row;
+        gap: 10px;
+        align-items: baseline;
+      }
+
+      .project-count strong {
+        font-size: 38px;
+      }
+
+      .project-count span {
+        margin: 0;
+      }
+
+      .work-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .search {
+        width: 100%;
+      }
+
+      .projects {
+        grid-template-columns: 1fr;
+        gap: 11px;
+        padding-bottom: 42px;
+      }
+
+      .card {
+        min-height: 170px;
+      }
+
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Ana sayfa">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>WEB TASARIMI</span>
+      </a>
+      <span class="top-note">Ders projeleri · 2026</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <div class="eyebrow">Dijital portfolyom</div>
+          <h1 id="page-title">Fikirlerden<br><span>web sayfalarına.</span></h1>
+          <p class="hero-copy">Web tasarımı dersinde hazırladığım çalışmalar. Her projeyi incelemek için kartın üzerine tıklayabilirsiniz.</p>
+        </div>
+        <div class="project-count" aria-label="12 proje">
+          <strong>12</strong>
+          <span>çalışma</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="work-title">
+        <div class="work-header">
+          <h2 id="work-title">TÜM PROJELER</h2>
+          <input class="search" id="project-search" type="search" placeholder="Projelerde ara..." aria-label="Projelerde ara">
+        </div>
+
+        <div class="projects" id="projects">
+          <a class="card" href="https://ardaanil391-ai.github.io/Tckimliknokontrol/" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="number">01</span><span class="category">UYGULAMA</span></div>
+            <h3>T.C. Kimlik No Kontrol</h3>
+            <p>Kimlik numarası kontrolüne yönelik web uygulaması.</p>
+            <span class="visit">Projeyi incele <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="card" href="https://ardaanil391-ai.github.io/kahvekosesiweb/" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="number">02</span><span class="category">WEB SİTESİ</span></div>
+            <h3>Kahve Köşesi</h3>
+            <p>Kahve temalı, sıcak bir web sitesi tasarımı.</p>
+            <span class="visit">Projeyi incele <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="card" href="https://ardaanil391-ai.github.io/Cssnedir/" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="number">03</span><span class="category">ÖĞRENME</span></div>
+            <h3>CSS Nedir?</h3>
+            <p>CSS'in ne olduğunu anlatan bilgilendirici sayfa.</p>
+            <span class="visit">Projeyi incele <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="card" href="https://ardaanil391-ai.github.io/Linklerweb/" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="number">04</span><span class="category">WEB TASARIMI</span></div>
+            <h3>Linkler</h3>
+            <p>Web sayfalarında bağlantı kullanımı üzerine çalışma.</p>
+            <span class="visit">Projeyi incele <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="card" href="https://ardaanil391-ai.github.io/Htmltagleri/" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="number">05</span><span class="category">ÖĞRENME</span></div>
+            <h3>HTML Etiketleri</h3>
+            <p>HTML etiketlerini tanıtan örnekler ve içerikler.</p>
+            <span class="visit">Projeyi incele <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="card" href="https://ardaanil391-ai.github.io/Onemlikelimeler/" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="number">06</span><span class="category">ÖĞRENME</span></div>
+            <h3>Önemli Kelimeler</h3>
+            <p>Web tasarımıyla ilgili temel kavramları içeren sayfa.</p>
+            <span class="visit">Projeyi incele <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="card" href="https://ardaanil391-ai.github.io/Ayadatel/" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="number">07</span><span class="category">WEB SİTESİ</span></div>
+            <h3>Ayadatel</h3>
+            <p>Ayadatel için hazırlanmış web sitesi çalışması.</p>
+            <span class="visit">Projeyi incele <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="card" href="https://ardaanil391-ai.github.io/Kahve-K-esi/" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="number">08</span><span class="category">WEB SİTESİ</span></div>
+            <h3>Kahve Köşesi</h3>
+            <p>Kahve konseptinde hazırladığım bir diğer web tasarımı.</p>
+            <span class="visit">Projeyi incele <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="card" href="https://ardaanil391-ai.github.io/UrunTanitimSayfasi/" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="number">09</span><span class="category">TANITIM</span></div>
+            <h3>Ürün Tanıtım Sayfası</h3>
+            <p>Bir ürünü tanıtmak için tasarlanmış web sayfası.</p>
+            <span class="visit">Projeyi incele <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="card" href="https://ardaanil391-ai.github.io/SomayGroup/" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="number">10</span><span class="category">KURUMSAL</span></div>
+            <h3>Somay Group</h3>
+            <p>Somay Group için kurumsal web sitesi çalışması.</p>
+            <span class="visit">Projeyi incele <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="card" href="https://ardaanil391-ai.github.io/Hayvanlaralem-/" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="number">11</span><span class="category">BİLGİ</span></div>
+            <h3>Hayvanlar Alemi</h3>
+            <p>Hayvanlar dünyasını tanıtan bilgilendirici bir site.</p>
+            <span class="visit">Projeyi incele <span aria-hidden="true">↗</span></span>
+          </a>
+          <a class="card" href="https://ardaanil391-ai.github.io/kedilerleilgiliweb/" target="_blank" rel="noopener noreferrer">
+            <div class="card-top"><span class="number">12</span><span class="category">BİLGİ</span></div>
+            <h3>Kediler</h3>
+            <p>Kediler hakkında hazırladığım tematik web sayfası.</p>
+            <span class="visit">Projeyi incele <span aria-hidden="true">↗</span></span>
+          </a>
+          <div class="empty-state" id="empty-state">Aramanızla eşleşen bir proje bulunamadı.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Web tasarımı dersi için hazırladığım çalışmalar.</span>
+      <span>Teşekkürler, iyi incelemeler!</span>
+    </footer>
+  </div>
+
+  <script>
+    const searchInput = document.getElementById("project-search");
+    const projectCards = Array.from(document.querySelectorAll(".card"));
+    const emptyState = document.getElementById("empty-state");
+
+    searchInput.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLocaleLowerCase("tr");
+      let visibleCount = 0;
+
+      projectCards.forEach((card) => {
+        const matches = card.textContent.toLocaleLowerCase("tr").includes(query);
+        card.hidden = !matches;
+        if (matches) visibleCount += 1;
+      });
+
+      emptyState.style.display = visibleCount === 0 ? "block" : "none";
+    });
+  </script>
+</body>
+</html>
